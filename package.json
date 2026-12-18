@@ -1,0 +1,12 @@
+{
+  "name": "@everarcade/xahau-world-sdk",
+  "version": "0.1.0-alpha.1",
+  "description": "Offline-first evidence adapter prototype for verifiable game worlds",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {"node": ">=22"},
+  "exports": {".":"./src/index.mjs", "./sandbox":"./src/sandbox.mjs"},
+  "scripts": {"test":"node --test", "demo":"node examples/demo.mjs", "verify":"node examples/verify.mjs"},
+  "files": ["src","examples","docs","README.md","LICENSE","SECURITY.md"]
+}

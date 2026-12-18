@@ -1,0 +1,7 @@
+node_modules/
+evidence.json
+*.tgz
+hooks/game.raw.wasm
+.env*
+*.seed
+*.key

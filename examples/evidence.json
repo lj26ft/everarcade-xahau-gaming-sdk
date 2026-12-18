@@ -1,0 +1,305 @@
+{
+  "config": {
+    "world": "demo.ranger",
+    "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+    "authorityPublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAIVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=\n-----END PUBLIC KEY-----\n",
+    "maxRewardDrops": 1000000,
+    "maxXpDelta": 100,
+    "treasury": "fixture-treasury",
+    "issuer": "fixture-issuer"
+  },
+  "log": [
+    {
+      "request": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "world": "demo.ranger",
+        "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+        "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+        "priorRoot": "e8f05a712445c6a4176aad93f9262f53306f95011765d979e2d7d150e8dbb909",
+        "sequence": 1,
+        "kind": "rng",
+        "player": "fixture-alice",
+        "eventId": "event-0",
+        "worldReceipt": "eaaa09294762f812c51eb38908321a7607092ca328f7485b0e2b1a80a249643f",
+        "payload": {
+          "sides": 100
+        }
+      },
+      "signed": {
+        "evidence": {
+          "version": "everarcade-xahau-evidence-draft/0.1",
+          "mode": "OFFLINE_SIMULATION_ONLY",
+          "requestId": "b5db44abe325a69a855e3bded03f44e280fcbbcd272ea442f2e159ac321163fc",
+          "txId": "6ba70ed1d8f6bde57a0620e4289c3335c62c3755f772f9808abe3d731eef5096",
+          "ledger": 1,
+          "validated": true,
+          "result": "tesSUCCESS",
+          "outcome": {
+            "value": 65,
+            "entropyBps": 10000
+          }
+        },
+        "signature": "e250e58875d6967f1e63ca7ca9990ed71145a7e4d66eca13e4447faa8278620ea8510bba5b6e9adf328c6f00d3836c2d0c62846c734b58c89aa29eca56e56407"
+      },
+      "receipt": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "sequence": 1,
+        "requestId": "b5db44abe325a69a855e3bded03f44e280fcbbcd272ea442f2e159ac321163fc",
+        "evidenceHash": "3991166f083dc2f0389bfaeaf91e81cff80b2268e79c397c351bfa5b7db4bb77",
+        "worldReceipt": "eaaa09294762f812c51eb38908321a7607092ca328f7485b0e2b1a80a249643f",
+        "before": "e8f05a712445c6a4176aad93f9262f53306f95011765d979e2d7d150e8dbb909",
+        "after": "d5d4e0157deb16fec562d218b602cf8981c895d3259d3106a9f37c9a3c070dd2"
+      }
+    },
+    {
+      "request": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "world": "demo.ranger",
+        "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+        "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+        "priorRoot": "d5d4e0157deb16fec562d218b602cf8981c895d3259d3106a9f37c9a3c070dd2",
+        "sequence": 2,
+        "kind": "asset",
+        "player": "fixture-alice",
+        "eventId": "event-1",
+        "worldReceipt": "aee8fb70ff338625a05842a94b4879b922eeffc28f31de1dddfc526bc88e8c63",
+        "payload": {
+          "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+          "metadataHash": "55701bf714769b83e94f5f54b0d9e8044b2cbd5ea55a514bad65ee4b5694cb7e",
+          "revision": 1
+        }
+      },
+      "signed": {
+        "evidence": {
+          "version": "everarcade-xahau-evidence-draft/0.1",
+          "mode": "OFFLINE_SIMULATION_ONLY",
+          "requestId": "f266b85bf63280c8878a0ff79d3ce8f02d753b7cb5df28f0cfc47e5df554b891",
+          "txId": "2b981ef921277317180d7627923f190afb2263a9ec9e62265d67e7445c592e30",
+          "ledger": 2,
+          "validated": true,
+          "result": "tesSUCCESS",
+          "outcome": {
+            "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+            "owner": "fixture-alice",
+            "issuer": "fixture-issuer",
+            "metadataHash": "55701bf714769b83e94f5f54b0d9e8044b2cbd5ea55a514bad65ee4b5694cb7e",
+            "revision": 1
+          }
+        },
+        "signature": "4b066ebb9a9ed80bbfba284b855231b8c35cb4f9f5c5848de4e2b5a137242c9a16fb1b6e885ce933e97913f0c1e07f8005b6add5004e5b92dea50c5ddd7b030f"
+      },
+      "receipt": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "sequence": 2,
+        "requestId": "f266b85bf63280c8878a0ff79d3ce8f02d753b7cb5df28f0cfc47e5df554b891",
+        "evidenceHash": "1c25060c8287f25d26a58bd00799c34895119948943a976eb7ee0f694301a805",
+        "worldReceipt": "aee8fb70ff338625a05842a94b4879b922eeffc28f31de1dddfc526bc88e8c63",
+        "before": "d5d4e0157deb16fec562d218b602cf8981c895d3259d3106a9f37c9a3c070dd2",
+        "after": "39b7237440042f6a1fed7d8a14a4f14d119830f090195e4b495755306ba32908"
+      }
+    },
+    {
+      "request": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "world": "demo.ranger",
+        "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+        "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+        "priorRoot": "39b7237440042f6a1fed7d8a14a4f14d119830f090195e4b495755306ba32908",
+        "sequence": 3,
+        "kind": "progression",
+        "player": "fixture-alice",
+        "eventId": "event-2",
+        "worldReceipt": "fa9b153be3e618ccbb75eb9b6bccc1010ff4070b9bfb3317390bc8c758dc1446",
+        "payload": {
+          "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+          "xpDelta": 25,
+          "revision": 1
+        }
+      },
+      "signed": {
+        "evidence": {
+          "version": "everarcade-xahau-evidence-draft/0.1",
+          "mode": "OFFLINE_SIMULATION_ONLY",
+          "requestId": "ade3a63a45cf7abc68d06ae5f2ed0f931921cb9c86640cc2bef94b8e1b88276d",
+          "txId": "73d39bd5c4a55cf8ccdcc4509ebfffff8ace9ec3d0e566e82a476163a30bbb77",
+          "ledger": 3,
+          "validated": true,
+          "result": "tesSUCCESS",
+          "outcome": {
+            "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+            "owner": "fixture-alice",
+            "xpDelta": 25,
+            "revision": 1
+          }
+        },
+        "signature": "df6d420fe6ca0c64f80a588379c799d2bcf77463237857bc4ba2797ba6a45c0baa4bc4c8abd21f00e29b655f3ca92677472662a79414644197cb467c53bedf0b"
+      },
+      "receipt": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "sequence": 3,
+        "requestId": "ade3a63a45cf7abc68d06ae5f2ed0f931921cb9c86640cc2bef94b8e1b88276d",
+        "evidenceHash": "2af165dcf07b2961f8e3b647ccc6bbb38b54944b4512b1be74171b62e1b1aebb",
+        "worldReceipt": "fa9b153be3e618ccbb75eb9b6bccc1010ff4070b9bfb3317390bc8c758dc1446",
+        "before": "39b7237440042f6a1fed7d8a14a4f14d119830f090195e4b495755306ba32908",
+        "after": "5cfd61e673fada355083479bcec3b7ff9eb411cd818425e84091c17c70434cad"
+      }
+    },
+    {
+      "request": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "world": "demo.ranger",
+        "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+        "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+        "priorRoot": "5cfd61e673fada355083479bcec3b7ff9eb411cd818425e84091c17c70434cad",
+        "sequence": 4,
+        "kind": "asset",
+        "player": "fixture-alice",
+        "eventId": "event-3",
+        "worldReceipt": "10ac03af2301940505b359a5a62bd064fb9aa70d38c9c10ce26e3e0b1133f132",
+        "payload": {
+          "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+          "metadataHash": "059e8818a54a1ae830c12815b933bf5d2aa5c7edc4d4979e99b63c25ee8c0b24",
+          "revision": 2
+        }
+      },
+      "signed": {
+        "evidence": {
+          "version": "everarcade-xahau-evidence-draft/0.1",
+          "mode": "OFFLINE_SIMULATION_ONLY",
+          "requestId": "61f17fcb0c27fbfb07a71c6bf3c66bdc09a6ecd1fa1a8d9b5afb736773956fb4",
+          "txId": "678156609a07541fb4a69696f80d33e32d652760d2b8f4549db4fb4380dba940",
+          "ledger": 4,
+          "validated": true,
+          "result": "tesSUCCESS",
+          "outcome": {
+            "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+            "owner": "fixture-alice",
+            "issuer": "fixture-issuer",
+            "metadataHash": "059e8818a54a1ae830c12815b933bf5d2aa5c7edc4d4979e99b63c25ee8c0b24",
+            "revision": 2
+          }
+        },
+        "signature": "a4b1e87fcd6fba266704cf210fd83c9e8d23c0907df9911d4845c0567a4005a9f49bd6291f55e729f68fb73805a6c609b07a3f7745a7fc16e60515036f29700b"
+      },
+      "receipt": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "sequence": 4,
+        "requestId": "61f17fcb0c27fbfb07a71c6bf3c66bdc09a6ecd1fa1a8d9b5afb736773956fb4",
+        "evidenceHash": "295379f576780b7fe93a82b57b7d7492f73b3202fa77bd3f63afad0f632747cb",
+        "worldReceipt": "10ac03af2301940505b359a5a62bd064fb9aa70d38c9c10ce26e3e0b1133f132",
+        "before": "5cfd61e673fada355083479bcec3b7ff9eb411cd818425e84091c17c70434cad",
+        "after": "4f6d4b23d466d015c0fd4b5f466595c5c42bee9cb13ec733e0733ee1796c5d95"
+      }
+    },
+    {
+      "request": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "world": "demo.ranger",
+        "packageHash": "2ce814797e3affb1bf6ac7dcf249db80bc79c77356bcbc2f34d9ae502166c214",
+        "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+        "priorRoot": "4f6d4b23d466d015c0fd4b5f466595c5c42bee9cb13ec733e0733ee1796c5d95",
+        "sequence": 5,
+        "kind": "settlement",
+        "player": "fixture-alice",
+        "eventId": "event-4",
+        "worldReceipt": "64f87c4645bc47c6f84177c9c2df0594c8a25bbca6846a2c1f4bdd5d1e13e9b9",
+        "payload": {
+          "rewardId": "quest-1",
+          "drops": 12500
+        }
+      },
+      "signed": {
+        "evidence": {
+          "version": "everarcade-xahau-evidence-draft/0.1",
+          "mode": "OFFLINE_SIMULATION_ONLY",
+          "requestId": "3d7e596e8dc9cf3365b92aa1ea6415bceb33697caf8daa228bbbe3d9e85d90a6",
+          "txId": "73a9422b1fa02a38017dafde640c7c0707437cd7bf6b62f5038e694a8bec33c3",
+          "ledger": 5,
+          "validated": true,
+          "result": "tesSUCCESS",
+          "outcome": {
+            "rewardId": "quest-1",
+            "destination": "fixture-alice",
+            "treasury": "fixture-treasury",
+            "drops": 12500
+          }
+        },
+        "signature": "db9a440c6faa8dd79aaf122b0c8c8814ab79a3e51b4e161d2dfc5a314765a70b0339d5a768d38fbd8e40b6a92aa7a4fefec099c4b06e61db096bdec88e460f0a"
+      },
+      "receipt": {
+        "version": "everarcade-xahau-evidence-draft/0.1",
+        "mode": "OFFLINE_SIMULATION_ONLY",
+        "sequence": 5,
+        "requestId": "3d7e596e8dc9cf3365b92aa1ea6415bceb33697caf8daa228bbbe3d9e85d90a6",
+        "evidenceHash": "e7a944fa6a92cfbc926eb8e4308a2abdcb54c38f3c2754e45a84240cedb62780",
+        "worldReceipt": "64f87c4645bc47c6f84177c9c2df0594c8a25bbca6846a2c1f4bdd5d1e13e9b9",
+        "before": "4f6d4b23d466d015c0fd4b5f466595c5c42bee9cb13ec733e0733ee1796c5d95",
+        "after": "2e7bc9c6469b2d034272ce77904eb362445816d286b59ec23019e9f4e72be515"
+      }
+    }
+  ],
+  "expectedRoot": "2e7bc9c6469b2d034272ce77904eb362445816d286b59ec23019e9f4e72be515",
+  "state": {
+    "version": "everarcade-xahau-evidence-draft/0.1",
+    "mode": "OFFLINE_SIMULATION_ONLY",
+    "configHash": "d56f7b2c955ec33ba1f07c73f8ea0447f3d594686a0d47cde8e98bb91ff92437",
+    "sequence": 5,
+    "previous": "0e5781dcf2cde4369b0bb1aa7dba96f24273bc02f6c5458b8bd90b3d247e5830",
+    "usedEvents": [
+      "event-0",
+      "event-1",
+      "event-2",
+      "event-3",
+      "event-4"
+    ],
+    "usedTx": [
+      "6ba70ed1d8f6bde57a0620e4289c3335c62c3755f772f9808abe3d731eef5096",
+      "2b981ef921277317180d7627923f190afb2263a9ec9e62265d67e7445c592e30",
+      "73d39bd5c4a55cf8ccdcc4509ebfffff8ace9ec3d0e566e82a476163a30bbb77",
+      "678156609a07541fb4a69696f80d33e32d652760d2b8f4549db4fb4380dba940",
+      "73a9422b1fa02a38017dafde640c7c0707437cd7bf6b62f5038e694a8bec33c3"
+    ],
+    "draws": [
+      {
+        "eventId": "event-0",
+        "player": "fixture-alice",
+        "sides": 100,
+        "value": 65
+      }
+    ],
+    "assets": [
+      {
+        "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+        "owner": "fixture-alice",
+        "issuer": "fixture-issuer",
+        "metadataHash": "059e8818a54a1ae830c12815b933bf5d2aa5c7edc4d4979e99b63c25ee8c0b24",
+        "revision": 2
+      }
+    ],
+    "players": [
+      {
+        "token": "e7b1e7293751b1c925f9cbcc0304c1349d1dc2ab5527d56cd4a6a69305906a8b",
+        "owner": "fixture-alice",
+        "xp": 25,
+        "revision": 1
+      }
+    ],
+    "settlements": [
+      {
+        "rewardId": "quest-1",
+        "destination": "fixture-alice",
+        "treasury": "fixture-treasury",
+        "drops": 12500
+      }
+    ]
+  }
+}

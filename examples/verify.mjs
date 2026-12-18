@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {replay,canonical} from '../src/index.mjs';
+import {config} from './scenario.mjs';
+if(!process.argv[2]) throw new Error('usage: npm run verify -- evidence.json');
+const bundle=JSON.parse(readFileSync(process.argv[2],'utf8'));
+if(canonical(bundle.config)!==canonical(config)) throw new Error('untrusted demo configuration');
+const expectedHead={root:'2e7bc9c6469b2d034272ce77904eb362445816d286b59ec23019e9f4e72be515',sequence:5};
+const result=replay(config,bundle.log,expectedHead);
+if(result.root!==bundle.expectedRoot||canonical(result.state)!==canonical(bundle.state))throw new Error('root/state mismatch');
+console.log('PASS offline fixture replay '+result.root);

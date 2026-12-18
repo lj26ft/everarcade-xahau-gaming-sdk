@@ -1,0 +1,42 @@
+
+> @everarcade/xahau-world-sdk@0.1.0-alpha.1 test
+> node --test
+
+✔ complete bundle replays deterministically (13.14536ms)
+✔ canonical key order independent (0.137893ms)
+✔ unsafe integers and floats rejected (0.392241ms)
+✔ tampered signature refused (1.189176ms)
+✔ wrong authority refused (2.140458ms)
+✔ foreign world refused (1.004974ms)
+✔ foreign package refused (1.020944ms)
+✔ wrong request binding refused (0.788339ms)
+✔ unvalidated evidence refused (1.066263ms)
+✔ failed transaction refused (1.145954ms)
+✔ low entropy refused (1.21393ms)
+✔ out-of-range draw refused (1.626243ms)
+✔ same event refused even with fresh request (4.550278ms)
+✔ same transaction refused (1.056779ms)
+✔ out-of-order evidence refused (3.096799ms)
+✔ altered receipt refused (3.35846ms)
+✔ invalid asset owner refused (1.162767ms)
+✔ asset revision skip refused (0.983195ms)
+✔ asset transfer needs separate protocol (1.235851ms)
+✔ progression needs owned character (0.514256ms)
+✔ XP cap enforced (2.328279ms)
+✔ wrong recipient refused (0.7253ms)
+✔ same reward ID refused despite new event (0.961927ms)
+✔ settlement cap enforced (0.948213ms)
+✔ failed transition leaves state untouched (0.386629ms)
+✔ simulation cannot be relabeled live (0.332718ms)
+✔ unknown payload field refused (0.10946ms)
+✔ draft only, no signing or submitting (0.412336ms)
+✔ pinned checkpoint refuses truncated log (4.364329ms)
+✔ pinned checkpoint accepts complete log (5.542076ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.937662
