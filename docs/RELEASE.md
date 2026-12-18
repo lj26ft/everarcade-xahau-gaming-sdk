@@ -1,15 +1,15 @@
 # Community preview release checklist
 
-## Evidence from this build
-- No dependencies, no paid API, no blockchain/network calls.
+## Offline SDK and completed Native Testnet evidence
+- The offline SDK has no dependencies, paid API or network calls; the separate native Testnet runner has one pinned direct signing/serialization dependency and makes Testnet-only calls.
 - Tested locally under Node 24.24.0.
 - Five-event fixture produced and replayed in a separate Node process.
 - 37 tests passed; see TEST-RESULTS.txt.
 - No existing runtime or Factory repository modified.
 - Original source offered under Apache-2.0; owner should confirm branding/license before a public release.
-- No live/testnet deployment, independent operator replay, world.evr standards conformance, Hook audit or real settlement claimed.
+- Actual Testnet deployment and a test-token settlement are now evidenced. No mainnet deployment, independent operator replay, world.evr standards conformance, independent ledger proof or Hook audit claimed.
 
-## Suggested announcement
+## Historical offline-preview announcement (not the current release announcement)
 Building on Xahau? Here's an offline developer preview of the EverArcade Xahau Gaming SDK. It demonstrates how verifiable randomness, token-linked character metadata, portable progression and reward evidence can be replayed in a deterministic adapter. No wallet or funds needed. Includes open source, tests and a proposed Hook integration contract. We're inviting Xahau builders to help turn the mock evidence providers into audited testnet adapters connected to world.evr and World Factory.
 
 ## Before a public GitHub release
