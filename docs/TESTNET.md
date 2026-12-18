@@ -44,3 +44,7 @@ The runner generates fresh disposable accounts internally, asks the official fau
 The self-contained offline model remains separate from this ABI. Bridging validated Xahau outcomes into pinned world.evr receipts and independent ledger trust are future integration work, not implemented by merely changing the mode field.
 
 References: https://xahau.network/docs/features/faucet-and-explorer/ ; https://xahau.network/docs/features/http-websocket-apis/hook-validate/ ; https://xahau.network/docs/hooks/concepts/loops-and-guarding/ ; https://xahau.network/docs/hooks/functions/utilities/dice/
+
+## Completed evidence
+
+15/15 expected results matched. Testnet fee sum for the complete lifecycle: 3,941,626 test drops (3.941626 test XAH). The separate 12,500-drop reward was test XAH only. The final namespace and transcript verification are archived in testnet/evidence; no private account checkpoint retained after successful run. Earlier partial attempts are explicitly retained as such.

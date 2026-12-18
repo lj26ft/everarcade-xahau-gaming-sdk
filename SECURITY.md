@@ -1,9 +1,9 @@
 # Security and limitations
 
-This is an offline alpha, not safe for economic use.
+This development candidate is not safe for economic use. The following original offline alpha caveats apply to the mock adapter. A separate native Testnet-only Hook and runner are now included; see docs/TESTNET.md.
 
 - The fixture Ed25519 key is public and deterministic. Anyone can manufacture a valid fixture signature. Fixture checks are useful for testing binding and refusal logic, not establishing blockchain truth.
-- The simulated `validated`, `tesSUCCESS`, entropy, ledger and transaction identifiers are synthetic. No independent Xahau ledger verification, Hook execution, payment, mint, wallet or signing is implemented.
+- The simulated `validated`, `tesSUCCESS`, entropy, ledger and transaction identifiers are synthetic. The mock adapter implements none of these. The separate native Testnet runner does perform Hook installation, minting, payment and signing with disposable test accounts; it does not independently verify ledger consensus.
 - Request world receipt is a hash only. No world.evr proof, identity binding or external authorization is checked. A caller may make an arbitrary mock request.
 - State, config and the expected head need a trusted storage/transaction boundary. This prototype is single-threaded in-memory; no durable global claim registry, crash-safe concurrency, timestamp/freshness policy or finalized chain roll-forward handling. The example CLI's pinned configuration is fixture-only.
 - A signed fixture is not fungible with real chain evidence. The SDK mode is hard-coded to offline and rejects other modes.
@@ -14,3 +14,6 @@ This is an offline alpha, not safe for economic use.
 - No third-party security audit. Report concerns before any real-chain deployment.
 
 For a live implementation, enforce audited authorization, chain-side idempotency and finality, independent ledger validation, pinned protocol and Hook identity, explicit network separation, key management, rate limits, cost limits and separate deployment approval.
+
+## Native Hook limitations
+Operator-account authorization is not a world.evr proof or trustless oracle. The account owner can replace the Hook or bypass its narrow Payment policy via other transaction types; no production treasury guarantees. Token-linked state is not an on-chain check of token ownership, and updates are not portable by default. The tested chain-side claim checks are single-account and single-namespace. No mainnet deployment or audit. Never reuse the disposable test accounts or their keys.

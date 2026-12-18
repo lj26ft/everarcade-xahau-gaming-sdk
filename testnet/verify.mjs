@@ -15,6 +15,7 @@ const expected=[
  ['XP progression','tesSUCCESS'],['XP over cap denied','tecHOOK_REJECTED'],['reward authorization','tesSUCCESS'],
  ['wrong amount denied','tecHOOK_REJECTED'],['reward settlement','tesSUCCESS'],['double payout denied','tecHOOK_REJECTED']
 ];
+const reasons={'duplicate RNG denied':'EVENT_USED','foreign operator denied':'OPERATOR_ONLY','asset revision 1':'ASSET_RECORDED','asset revision 2':'ASSET_RECORDED','asset stale revision denied':'ASSET_REVISION','XP progression':'XP_RECORDED','XP over cap denied':'XP_CAP','reward authorization':'CLAIM_AUTHORIZED','wrong amount denied':'CLAIM_MISMATCH','reward settlement':'CLAIM_PAID','double payout denied':'CLAIM_ABSENT_OR_USED'};
 assert.equal(b.status,'PASS','incomplete evidence, not a pass');assert.equal(b.cases.length,expected.length);
 let last=0;const seen=new Set(),events=[];
 function rpc(method,params){
@@ -29,7 +30,7 @@ for(const [index,c] of b.cases.entries()){
  assert.equal(c.transaction.hash,c.hash);assert.equal(c.transaction.NetworkID,21338);
  assert.equal(c.meta.TransactionResult,c.result);
  if(live){const r=rpc('tx',{transaction:c.hash,binary:false});assert.equal(r.validated,true);assert.equal(r.hash,c.hash);assert.equal(r.ledger_index,c.ledger_index);assert.equal(canonical(r.meta),canonical(c.meta));}
- if(index>=3){const h=c.meta.HookExecutions?.map(x=>x.HookExecution).find(x=>x.HookHash===hookHash&&x.HookAccount===b.treasury);assert(h,'pinned execution missing');assert.equal(h.HookResult,c.result==='tesSUCCESS'?3:2);if(c.label==='native RNG'){assert.match(c.meta.RandomData,/^[A-F0-9]{64}$/);const bytes=Buffer.from(h.HookReturnString,'hex');assert.equal(bytes.length,5);assert.equal(bytes[0],1);assert.equal(bytes.readUInt32BE(1),b.draw);assert(b.draw<100);}events.push({label:c.label,hash:c.hash,ledger:c.ledger_index,result:c.result,returnString:h.HookReturnString,blob:c.transaction.Blob??null,amount:c.transaction.Amount??null});}
+ if(index>=3){const h=c.meta.HookExecutions?.map(x=>x.HookExecution).find(x=>x.HookHash===hookHash&&x.HookAccount===b.treasury);assert(h,'pinned execution missing');assert.equal(h.HookResult,c.result==='tesSUCCESS'?3:2);if(reasons[c.label])assert.equal(Buffer.from(h.HookReturnString,'hex').toString(),reasons[c.label],c.label+' reason');if(c.label==='native RNG'){assert.match(c.meta.RandomData,/^[A-F0-9]{64}$/);const bytes=Buffer.from(h.HookReturnString,'hex');assert.equal(bytes.length,5);assert.equal(bytes[0],1);assert.equal(bytes.readUInt32BE(1),b.draw);assert(b.draw<100);}events.push({label:c.label,hash:c.hash,ledger:c.ledger_index,result:c.result,returnString:h.HookReturnString,blob:c.transaction.Blob??null,amount:c.transaction.Amount??null});}
 }
 const mint=b.cases[1].meta.AffectedNodes.find(x=>x.CreatedNode?.LedgerEntryType==='URIToken')?.CreatedNode;assert.equal(mint.LedgerIndex,b.token);assert.equal(mint.NewFields?.Owner??mint.NewFields?.Issuer,b.treasury);
 const paid=b.cases[13];assert.equal(paid.transaction.Destination,b.player);assert.equal(paid.transaction.Amount,'12500');assert.equal(paid.meta.delivered_amount??paid.meta.DeliveredAmount,'12500');

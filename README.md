@@ -1,9 +1,9 @@
 # EverArcade × Xahau Gaming SDK
-**v0.1.0-alpha.1 · offline community developer preview**
+**v0.1.0-alpha.2 development candidate · native Testnet Hook + offline SDK**
 
 An original, dependency-free JavaScript evidence adapter for game developers who want to connect Xahau's native randomness, URIToken ownership, versioned character attributes and reward settlement to replayable worlds.
 
-**This is not a deployed Xahau contract, production wallet, certified world.evr module, or live ledger verifier.** All evidence in this release is simulated, including signatures and transaction IDs. Nothing signs or submits blockchain transactions. Do not use any fixture credentials, addresses or roots as production evidence.
+**Development candidate, not a production wallet, certified world.evr module or independent ledger verifier.** The offline SDK uses simulated evidence. The separate native Hook and testnet runner executed a real Testnet lifecycle; only the testnet runner signs and submits transactions, explicitly restricted to network 21338. Never use mock credentials or evidence in production.
 
 ## Start here
 
@@ -45,10 +45,10 @@ Use `examples/scenario.mjs` for all four operation types.
 
 | Capability | Offline implementation | Live status |
 |---|---|---|
-| Randomness | Signed simulated draw, range and entropy threshold checks | Hook and verified ledger evidence required |
-| Dynamic assets | Token-linked owner, issuer, metadata digest, monotonic revision | URIToken and state registry adapter required |
-| Progression | Owner-bound XP deltas, caps and monotonic revisions | Authorized oracle/Hook or world proof verifier required |
-| Settlement | Exact recipient/treasury/amount, reward and transaction deduplication | Separate audited treasury Hook and final payout proof required |
+| Randomness | Signed simulated draw, range and entropy threshold checks | Native RNG passed on Testnet; external ledger/world verification pending |
+| Dynamic assets | Token-linked owner, issuer, metadata digest, monotonic revision | Real URIToken and versioned state registry passed on Testnet; live ownership proof pending |
+| Progression | Owner-bound XP deltas, caps and monotonic revisions | Operator-authorized XP and cap passed on Testnet; world proof verifier pending |
+| Settlement | Exact recipient/treasury/amount, reward and transaction deduplication | Matched payout and duplicate refusal passed on Testnet; production treasury audit pending |
 | Replay | Scope binding, canonical hashes, signatures, ordered state roots | world.evr receipt bridge and conformance run required |
 
 ## Architecture
@@ -66,3 +66,13 @@ Apache-2.0; original implementation, no third-party Hooks copied. Preview packag
 ## Experimental native Hook / Testnet work
 
 A separate C Hook and explicitly testnet-only runner are in `hooks/` and `testnet/`. See [Testnet ABI and run instructions](docs/TESTNET.md). This is a development branch of work, not an audited or release-ready integration. The offline suite still runs without third-party dependencies; the Testnet runner uses a separately locked Xahau client package for transaction serialization and signing. No credentials are published.
+
+### Native SDK usage (unsigned)
+
+`src/testnet-wire.mjs` derives a domain-separated event commitment from a world ID, package hash, world-receipt hash and action, and encodes the native Hook ABI. The result is an unsigned Testnet Invoke. This does not verify the world receipt or authorize a blockchain transaction. The supplied native RNG extractor labels RPC-derived results UNVERIFIED_RPC_CANDIDATE until an outside ledger and world authority verifier is implemented.
+
+The chain test harness demonstrates the actual operator-authorized Hook separately from the simulated replay SDK. These two profiles intentionally cannot be relabeled as each other.
+
+## Native Testnet result
+
+**15/15 expected transaction outcomes matched** on network 21338. The exact tested Hook is in hooks/game.wasm. Actual RNG: 93/100; real URIToken minted, metadata revision 2, XP revision 1 with 25 XP, payout 12,500 test drops, replayed claim refused. The final validated namespace confirms those records and consumed claim. See testnet/evidence/complete-testnet-run.json and testnet/evidence/final-namespace.json. The transcript consistency verifier passes. No mainnet use, actual world.evr host conformance, or independent validator proof is claimed. No formal public release tag yet.
