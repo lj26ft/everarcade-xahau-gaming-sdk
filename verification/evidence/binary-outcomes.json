@@ -1,0 +1,50 @@
+{
+  "status": "BINARY_OUTCOMES_MATCH_RECORDED_SDK",
+  "codec": "xahau-binary-codec@2.3.1",
+  "results": [
+    {
+      "label": "native RNG",
+      "transaction": "3AB49A824F48BD59E33C53F6DDC1397305DAEBEB36FF15AD4EAE563C72F66E05",
+      "ledger": 15036547,
+      "result": "tesSUCCESS",
+      "draw": 93,
+      "sides": 100
+    },
+    {
+      "label": "asset revision 2",
+      "transaction": "3208DA756206E3B62B65DB6D9533B29998BFD60219EC85B22C2AEFE114F4FCEF",
+      "ledger": 15036572,
+      "result": "tesSUCCESS",
+      "revision": 2,
+      "metadataHash": "C4711E088177443D7C5C118A55A85EB5729756C5C29C03607886FC57D50E9DD7"
+    },
+    {
+      "label": "XP progression",
+      "transaction": "6AA374557D9E905C006847C960312240D3FA6EF5C297FE75283926EEF0894C30",
+      "ledger": 15036583,
+      "result": "tesSUCCESS",
+      "revision": 1,
+      "xpDelta": 25
+    },
+    {
+      "label": "reward settlement",
+      "transaction": "3756CE5CCC921A668B19371EAB72B0F8F507BF73F297E3C8DCDDD52E3BB5E898",
+      "ledger": 15036608,
+      "result": "tesSUCCESS",
+      "destination": "rfQejx16xqwVuMru6kG3JdxtW5MzeG4HRD",
+      "receivedDrops": "12500",
+      "invoice": "0389FC069A4FD1ECA2C76D632FC03527067BE18143422950D9EFA32C77FBABBD"
+    },
+    {
+      "label": "double payout denied",
+      "transaction": "14D12DDAB0FD9A9C8A6E3AB535E73035C038D7A4C7D7E74A63EBD8EBF0AD3605",
+      "ledger": 15036614,
+      "result": "tecHOOK_REJECTED",
+      "destination": "rfQejx16xqwVuMru6kG3JdxtW5MzeG4HRD",
+      "rejected": true,
+      "invoice": "0389FC069A4FD1ECA2C76D632FC03527067BE18143422950D9EFA32C77FBABBD"
+    }
+  ],
+  "consensusFinality": "NOT_ESTABLISHED",
+  "worldBinding": "NOT_ESTABLISHED"
+}

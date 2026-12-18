@@ -1,0 +1,52 @@
+[
+  {
+    "label": "native RNG",
+    "index": 15036547,
+    "provider_reported_hash": "F84F07000F907D44B660EDB67ADBEF4C6C79D8BF045A38DC6CE303B12E2238EE",
+    "transaction_id": "3AB49A824F48BD59E33C53F6DDC1397305DAEBEB36FF15AD4EAE563C72F66E05",
+    "expected_result": "tesSUCCESS",
+    "network": 21338,
+    "source": "https://xahau-test.net",
+    "trust_status": "SAME_PROVIDER_UNAUTHENTICATED_HEADER"
+  },
+  {
+    "label": "asset revision 2",
+    "index": 15036572,
+    "provider_reported_hash": "A3E9D6E71D43CA339C8C53B0B3ECD58F51AF289AC37AB2A44E3AF9785AF64414",
+    "transaction_id": "3208DA756206E3B62B65DB6D9533B29998BFD60219EC85B22C2AEFE114F4FCEF",
+    "expected_result": "tesSUCCESS",
+    "network": 21338,
+    "source": "https://xahau-test.net",
+    "trust_status": "SAME_PROVIDER_UNAUTHENTICATED_HEADER"
+  },
+  {
+    "label": "XP progression",
+    "index": 15036583,
+    "provider_reported_hash": "2917D7A93A799315BEB555720B0B33E3297775AF9CFE3118D3A000B7BF5DD673",
+    "transaction_id": "6AA374557D9E905C006847C960312240D3FA6EF5C297FE75283926EEF0894C30",
+    "expected_result": "tesSUCCESS",
+    "network": 21338,
+    "source": "https://xahau-test.net",
+    "trust_status": "SAME_PROVIDER_UNAUTHENTICATED_HEADER"
+  },
+  {
+    "label": "reward settlement",
+    "index": 15036608,
+    "provider_reported_hash": "32AD829C661BB77B5F29ACB10D5AE13E169835469B39A498B61861015E19D6FC",
+    "transaction_id": "3756CE5CCC921A668B19371EAB72B0F8F507BF73F297E3C8DCDDD52E3BB5E898",
+    "expected_result": "tesSUCCESS",
+    "network": 21338,
+    "source": "https://xahau-test.net",
+    "trust_status": "SAME_PROVIDER_UNAUTHENTICATED_HEADER"
+  },
+  {
+    "label": "double payout denied",
+    "index": 15036614,
+    "provider_reported_hash": "0B083D34959F30AD053C51A31B8138D24728F668985B6E1759D846918751F15D",
+    "transaction_id": "14D12DDAB0FD9A9C8A6E3AB535E73035C038D7A4C7D7E74A63EBD8EBF0AD3605",
+    "expected_result": "tecHOOK_REJECTED",
+    "network": 21338,
+    "source": "https://xahau-test.net",
+    "trust_status": "SAME_PROVIDER_UNAUTHENTICATED_HEADER"
+  }
+]

@@ -19,3 +19,5 @@ For a live implementation, enforce audited authorization, chain-side idempotency
 Operator-account authorization is not a world.evr proof or trustless oracle. The account owner can replace the Hook or bypass its narrow Payment policy via other transaction types; no production treasury guarantees. Token-linked state is not an on-chain check of token ownership, and updates are not portable by default. The tested chain-side claim checks are single-account and single-namespace. No mainnet deployment or audit. Never reuse the disposable test accounts or their keys.
 
 Alpha.3 trust boundaries, tests and unresolved risks are documented in [docs/TRUST.md](docs/TRUST.md). The native C and WASM are unchanged.
+
+Alpha.4: real Testnet validator signature quorum and transaction inclusion are verified under a pinned static demonstration policy; no proof of historic gaming ledger ancestry, native world execution or production authorization. Trust policy must be independently managed, including validator revocation/rotation, network separation and freshness. Factory gate is opt-in and read-only. See verification/README.md.

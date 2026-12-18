@@ -1,0 +1,26 @@
+{
+  "network": 21338,
+  "ledgerIndex": 15038390,
+  "ledgerHash": "E1A0A69DD9346C539696DE793FC0569F14D3666FCD2DACB860FBDFBE0A68033A",
+  "minSigningTime": 850945420,
+  "maxSigningTime": 850945440,
+  "quorum": 4,
+  "validators": [
+    {
+      "master": "nHBoJCE3wPgkTcrNPMHyTJFQ2t77EyCAqcBRspFCpL6JhwCm94VZ",
+      "manifestSequence": 3
+    },
+    {
+      "master": "nHUVv4g47bFMySAZFUKVaXUYEmfiUExSoY4FzwXULNwJRzju4XnQ",
+      "manifestSequence": 3
+    },
+    {
+      "master": "nHBvr8avSFTz4TFxZvvi4rEJZZtyqE3J6KAAcVWVtifsE7edPM7q",
+      "manifestSequence": 3
+    },
+    {
+      "master": "nHUH3Z8TRU57zetHbEPr1ynyrJhxQCwrJvNjr4j1SMjYADyW1WWe",
+      "manifestSequence": 3
+    }
+  ]
+}

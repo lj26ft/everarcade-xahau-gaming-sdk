@@ -1,0 +1,15 @@
+test_checkpoint (test_verify.TestVerifiers.test_checkpoint) ... ok
+test_duplicate_json (test_verify.TestVerifiers.test_duplicate_json) ... ok
+test_ledger_mutations (test_verify.TestVerifiers.test_ledger_mutations) ... ok
+test_native_mutations (test_verify.TestVerifiers.test_native_mutations) ... ok
+test_native_wire_fixture (test_verify.TestVerifiers.test_native_wire_fixture) ... ok
+test_proof_mutations (test_verify.TestVerifiers.test_proof_mutations) ... ok
+test_public_proofs (test_verify.TestVerifiers.test_public_proofs) ... ok
+test_public_roots (test_verify.TestVerifiers.test_public_roots) ... ok
+test_real_ledgers (test_verify.TestVerifiers.test_real_ledgers) ... ok
+test_receipt_mutations (test_verify.TestVerifiers.test_receipt_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.025s
+
+OK

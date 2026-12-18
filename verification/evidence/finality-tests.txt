@@ -1,0 +1,32 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @everarcade/xahau-world-sdk@0.1.0-alpha.4 test:verification
+> node --test verification/test/finality.test.mjs
+
+✔ real distinct 4/4 signed validations and manifest signatures plus transaction tree (139.541875ms)
+✔ refuse wrong policy (1.351496ms)
+✔ refuse insufficient votes (33.019772ms)
+✔ refuse duplicate vote (24.71572ms)
+✔ refuse altered vote (26.676854ms)
+✔ refuse wrong manifest (4.708702ms)
+✔ refuse missing manifest (0.480179ms)
+✔ refuse corrupted manifest (2.534366ms)
+✔ refuse tampered header (20.776714ms)
+✔ refuse wrong ledger (32.253101ms)
+✔ refuse tampered metadata (31.392908ms)
+✔ refuse tampered transaction (32.033586ms)
+✔ refuse omitted transaction (33.298226ms)
+✔ refuse duplicate transaction (32.195018ms)
+✔ refuse absent tx (28.046682ms)
+✔ even re-pinned revoked or wrong manifest sequence rejected (1.410437ms)
+✔ even re-pinned stale signing interval rejected (17.136383ms)
+✔ Factory refuses missing native approval, no quorum-only bypass (0.331155ms)
+✔ Factory refuses untrusted policy (0.140934ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 681.651324

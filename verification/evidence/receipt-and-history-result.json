@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "public_receipt_roots": 9,
+  "public_receipt_proofs": 24,
+  "real_binary_ledgers": 5,
+  "committed_transaction_metadata_pairs": 28,
+  "hash_source": "SAME_PROVIDER_NOT_INDEPENDENTLY_AUTHENTICATED",
+  "native_host_replay": "NOT_RUN",
+  "consensus_finality": "NOT_ESTABLISHED",
+  "joint_world_chain_binding": "NOT_ESTABLISHED"
+}
