@@ -4,8 +4,8 @@
 - The offline SDK has no dependencies, paid API or network calls; the separate native Testnet runner has one pinned direct signing/serialization dependency and makes Testnet-only calls.
 - Tested locally under Node 24.24.0.
 - Five-event fixture produced and replayed in a separate Node process.
-- 37 tests passed; see TEST-RESULTS.txt.
-- No existing runtime or Factory repository modified.
+- 92 tests passed; see TEST-RESULTS.txt.
+- No existing runtime or Factory repository modified. Alpha.3 is offline hardening; no new Testnet transactions or native Hook changes.
 - Original source offered under Apache-2.0; owner should confirm branding/license before a public release.
 - Actual Testnet deployment and a test-token settlement are now evidenced. No mainnet deployment, independent operator replay, world.evr standards conformance, independent ledger proof or Hook audit claimed.
 

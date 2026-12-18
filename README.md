@@ -1,5 +1,5 @@
 # EverArcade × Xahau Gaming SDK
-**v0.1.0-alpha.2 development candidate · native Testnet Hook + offline SDK**
+**v0.1.0-alpha.3 development candidate · native Testnet Hook + offline SDK**
 
 An original, dependency-free JavaScript evidence adapter for game developers who want to connect Xahau's native randomness, URIToken ownership, versioned character attributes and reward settlement to replayable worlds.
 
@@ -55,9 +55,15 @@ Use `examples/scenario.mjs` for all four operation types.
 
 World Factory creates a package and configures a chain-neutral capability profile. A world runtime emits an authorized action receipt; an external adapter requests and verifies chain effects. The resulting evidence is consumed as a fixed input. Replays never contact a network or request new randomness.
 
-The SDK produces its own **draft adapter receipts**, not official world.evr receipts. The supplied `worldReceipt` is an opaque commitment and is not verified in this alpha. The live bridge must validate it against a pinned world, rules and authorized witness before issuing any chain operation.
+The SDK produces its own **draft adapter receipts**, not official world.evr receipts. The original low-level adapter takes an opaque `worldReceipt` commitment. The new fixture-only trust profile verifies a separate signed world-action claim; it does not validate native world.evr receipt semantics. The live bridge must validate it against a pinned world, rules and authorized witness before issuing any chain operation.
 
 See [integration plan](docs/INTEGRATION.md), [security boundaries](SECURITY.md), [tests](docs/TEST-RESULTS.txt), and [release checklist](docs/RELEASE.md).
+
+## Hardened offline trust profile (alpha.3)
+
+`npm run trust-demo` exercises separately signed world-action and chain-fixture claims, pinned package bytes, runtime digest, world/owner, authority policy/epoch, purpose/audience, prior/result world roots, adapter receipt chain, aggregate action/reward budget and mandatory trusted checkpoint. It has no dispatch, network, keys for real funds or native mode. **The host must supply the trusted profile and head independently; the fixture keys are intentionally public.** See [trust boundaries and red-team results](docs/TRUST.md).
+
+`npm run benchmark` measures replay of 100 events; an optional prior SDK index module path enables before/after comparison. Earlier fixture roots and unchanged native Hook evidence remain reproducible.
 
 ## License and contribution
 
