@@ -111,3 +111,5 @@ Alpha.5 historical consensus ancestry:
 - JavaScript 92 original + 37 verification tests = 129/129 PASS; Python 10/10 groups PASS.
 - Independent Python chain and SHAMap reconstruction matches JavaScript 15/15.
 - Historical votes themselves not captured; quorum ancestor proof only. No governed host replay, world binding, deployment or new transaction.
+
+Alpha.6: 18 synthetic native replay preflight tests pass (1 matching input case, 17 refusals); aggregate 147 JS tests and 10 Python groups pass; prior historical consensus ancestry reproduced. Approved real host run and actual Factory admission NOT_RUN. No native runtime execution or new transaction.

@@ -1,0 +1,68 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @everarcade/xahau-world-sdk@0.1.0-alpha.5 test:verification
+> node --test verification/test/*.test.mjs
+
+✔ real distinct 4/4 signed validations and manifest signatures plus transaction tree (138.050853ms)
+✔ refuse wrong policy (0.701416ms)
+✔ refuse insufficient votes (29.53442ms)
+✔ refuse duplicate vote (20.589463ms)
+✔ refuse altered vote (16.216179ms)
+✔ refuse wrong manifest (4.215394ms)
+✔ refuse missing manifest (0.482498ms)
+✔ refuse corrupted manifest (0.515409ms)
+✔ refuse tampered header (16.248538ms)
+✔ refuse wrong ledger (22.713265ms)
+✔ refuse tampered metadata (26.852356ms)
+✔ refuse tampered transaction (25.887705ms)
+✔ refuse omitted transaction (23.720009ms)
+✔ refuse duplicate transaction (21.971047ms)
+✔ refuse absent tx (24.617423ms)
+✔ even re-pinned revoked or wrong manifest sequence rejected (1.3631ms)
+✔ even re-pinned stale signing interval rejected (17.00963ms)
+✔ Factory refuses missing native approval, no quorum-only bypass (0.389981ms)
+✔ Factory refuses untrusted policy (0.10826ms)
+✔ historical real quorum ancestry and all fifteen original transactions (235.720847ms)
+✔ reject anchor mismatch (37.304721ms)
+✔ reject truncated ancestry (69.746113ms)
+✔ reject omitted middle header (63.858317ms)
+✔ reject reordered headers (37.87173ms)
+✔ reject mutated oldest header (54.537169ms)
+✔ reject mutated middle header (39.002468ms)
+✔ reject substituted same index header (25.512588ms)
+✔ reject untrusted anchor (25.720939ms)
+✔ reject historical wrong ledger hash (46.756355ms)
+✔ reject historical altered metadata (42.291988ms)
+✔ reject historical altered transaction (44.622812ms)
+✔ reject historical omitted transaction (35.543182ms)
+✔ reject target absent (38.181987ms)
+✔ reject duplicate case (25.438679ms)
+✔ reject case outside ancestry (22.954104ms)
+✔ reject fake provider validation with corrupt header (45.445833ms)
+✔ untrusted policy rejected even with intact ancestry (1.953274ms)
+✔ synthetic pinned readiness only, never claims replay or admission (4.849066ms)
+✔ reject missing real card (0.942367ms)
+✔ reject untrusted run card (0.790976ms)
+✔ reject host substitution (2.616699ms)
+✔ reject package substitution (0.576017ms)
+✔ reject receipt substitution (0.862526ms)
+✔ reject state mutation (0.599848ms)
+✔ reject package directory mutation (0.488034ms)
+✔ reject wrong action (0.668765ms)
+✔ reject wrong policy (0.910276ms)
+✔ reject unapproved execution even if repinned (0.74345ms)
+✔ reject same operator verifier even if repinned (0.811051ms)
+✔ reject wrong key even if repinned (0.790358ms)
+✔ reject spend even if repinned (0.805983ms)
+✔ reject arbitrary command even if repinned (0.730363ms)
+✔ reject path traversal (0.926346ms)
+✔ reject duplicate path (0.800999ms)
+✔ reject file directory collision (0.797764ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1176.866358

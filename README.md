@@ -1,5 +1,5 @@
 # EverArcade × Xahau Gaming SDK
-**v0.1.0-alpha.5 development candidate · native Testnet Hook + offline SDK**
+**v0.1.0-alpha.6 development candidate · native Testnet Hook + offline SDK**
 
 An original, dependency-free JavaScript evidence adapter for game developers who want to connect Xahau's native randomness, URIToken ownership, versioned character attributes and reward settlement to replayable worlds.
 
@@ -91,3 +91,7 @@ The read-only verifier in [verification/](verification/) verifies raw validator 
 The historical 15-case gaming transcript is checked by walking 1,862 consecutive parent-hash commitments from that signed checkpoint to ledger 15036528 and verifying complete transaction+metadata trees for all 15 target ledgers (82 pairs). This proves historical inclusion and ancestry relative to the later pinned signed quorum, not direct capture of the original validator votes or a production validator lifecycle policy. Native approved host replay and end-to-end Factory action binding remain NOT_RUN. The new read-only Factory RNG admission gate requires an authorized independent native replay attestation, exact action/package/receipt and verifier policy pins, and finalized chain evidence for the exact bound transaction. No submission or integration into the live Factory.
 
 See [verification/README.md](verification/README.md) for commands, evidence, and trust limits.
+
+## Alpha.6: native replay readiness (read-only)
+
+The SDK now validates an independently pinned, scoped replay card and Factory policy against exact host, package, receipt and regular-file snapshot bytes, RNG action and independent verifier key. A successful preflight is not native execution or Factory admission. 18 new synthetic preflight cases pass; the approved host artifact and actual job evidence remain unavailable. No native replay or live Factory admission occurred. See [native preflight](verification/NATIVE-PREFLIGHT.md).

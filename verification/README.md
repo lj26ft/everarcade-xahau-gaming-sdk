@@ -40,3 +40,7 @@ No changes to existing runtime, Factory service or tested Hook. No new on-chain 
 ## Tests
 
 92 original offline tests + 19 real-quorum and refusal tests + 18 historical ancestry and mutation tests (129 JS), 10 Python test groups plus independent Python ancestor/inclusion reconstruction. The 256 signature mutation exercise is within the original suite. No third-party audit.
+
+## Alpha.6 native readiness
+
+See [NATIVE-PREFLIGHT.md](NATIVE-PREFLIGHT.md). The 18 additional preflight tests bring the current JS suite to 147 tests (92 base, 55 verification); Python 10 groups remain unchanged. Actual replay and admission remain NOT_RUN.

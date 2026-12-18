@@ -1,12 +1,12 @@
 e384331c28a07e6364012ec9a2359c67bb1eb07b357611d4954d90d734e70ed4  ./.gitignore
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
-6ab7dc56c7a30697f0c541b9b5b4bcc82eaea65f12258bd3bd657dcd447eace7  ./README.md
-d65d55da1547de1f149fe1d7323876286c1cd3995c34acfcf26670fefa5b0509  ./SECURITY.md
+101161e987301c5721e95f80ca3dff02b26b80940ea260d449a31778b7873c57  ./README.md
+2318f7e0e9e721c1ac640fe120c9ef0b13c224103ec4b54272155a50fa4d6a81  ./SECURITY.md
 023be31ea7f03a7d8e61461edb4bfda1f9beabe25ecf80480b0e6eb7e286df5c  ./docs/BENCHMARK.json
 e2539bc26f022a75cbf7c4ed9057047f08e9d9a6ae7f05b324097e4390737316  ./docs/ENVIRONMENT.txt
 086ff1c278827f9b1800986b24cadf272adfbed5145b198cbb8c6fe9468954c7  ./docs/INTEGRATION.md
 b274f0aeb6d1ebcf2cb552657cc687239545fd43f2cbd9bfaf8897a302b91f1a  ./docs/RELEASE.md
-ac665af5537a428e19dc56816fb78f04bedb6dcb17762411e8ea9562a4c09048  ./docs/TEST-RESULTS.txt
+395d3bfb04b0e34d799f7f828f0ecf6be52c760f948f007232ea55d648e2010e  ./docs/TEST-RESULTS.txt
 e1da81fff14c84e321906eb425f10a800ba14dbca3eec0c3472da5e729d82119  ./docs/TESTNET.md
 9b7f8d24de2afdb8ad4a12ee63a3c430ba73f5b7cc3aa2091b7018de948687d3  ./docs/TRUST.md
 5f036aa1129f904a96ecc42eb3eb34216ccb01b9b0a381a3e8705c25da817c22  ./examples/benchmark.mjs
@@ -20,7 +20,7 @@ b2232be379e52cb203c8a91d405aae5652365138ab10047794eddc9bf5e54a63  ./examples/tru
 5638f9573503e0d296d191b5bd23f37ad04446334c1e61df8adb3e3897864f15  ./hooks/clean-wasm.mjs
 09ca0e717b380e5897ab5489949978dde08328c88792151caadf78ee29e42f8c  ./hooks/game.c
 9868d724b82f9d434e481dfca8b06cca54b987dc8742432afad33526f8b0ce10  ./hooks/game.wasm
-39769b3e68526adf67875bcd984b116f373e2a1b129385d8ce58743ac6978284  ./package.json
+aa0707f86825ea172d84bf50d79152addf00f5cfce4c70f237ba87207b9ec461  ./package.json
 f7473f309a1928b98578f11708281d12e3dcd25af707b93c49f015ee46f369f4  ./src/index.mjs
 7427e0bfb16902e0d05d77382d2a01ce2c01efae5c2952b29307b95556e3ed7c  ./src/sandbox.mjs
 7707b7b87b636a006168b71d42778ea2f2d2ab514d7fe97fe96b2bdaacbe7c7e  ./src/testnet-wire.mjs
@@ -45,7 +45,8 @@ f4d676b082b555038a377e001bed55faf2d233b5753ca88ae56b40b0045a891a  ./testnet/pack
 396cadb9b4ccc04d251884ab4f6177bb71a5083f869553a90c05acf359ab12a4  ./testnet/recheck.py
 8b0f148720cf90845e5dbdd5d662ce63a6adad56e06ad6229dadca7cc7297ecc  ./testnet/run.mjs
 51edcae3afbbe7a85dab8aee81438920dc7d65cecc9143e37560ec447fbc828f  ./testnet/verify.mjs
-33cd8c570af3ad6ae99baaffb8f06dea6f534318f2b765ce5e0a8551984e6d6b  ./verification/README.md
+5a530678fe1abf14df162293f9ef541abad919587058d72345f2fdc05f338b48  ./verification/NATIVE-PREFLIGHT.md
+3ad8f0893d91716604358ecec3c91b0e6288af38169305373ed0af07b5c13143  ./verification/README.md
 73ac5fcf05b9d604b000e4fcd02e1fdcc05e87f6a0a5bd4fdd51960ea8a835bd  ./verification/evidence/binary-outcomes.json
 8665def9335fe1e0065075068884af8f9d764369d243b83da8c102c6af0c91f1  ./verification/evidence/combined-result.json
 7d496ffaf564e8a29a7c52992e817ce4aeaefdaf96f5b8ed0f4a2181d85613a2  ./verification/evidence/current-ledger-inclusion.json
@@ -61,6 +62,7 @@ d431a91d96fd984553f063eef50fb0163f620f878c994d58720a81bb5c289afb  ./verification
 aad5c7692c637232b46e6a3882701fd8c71a6e6c2e919859e349dd44e677d615  ./verification/evidence/historical-python-result.json
 41668678fcec553c446f59392a8895f935a88319548f0ada0ede9985b1cac4ff  ./verification/evidence/historical-result.json
 a3a8f1a9f5cde0ff8edbadefbd1f67feb40d98ad5a8efe4f8f073bfef8f584f3  ./verification/evidence/historical-tests.txt
+44e7d5fab55f40abeb1b86fe5edd937b18b7ce95c5c72b664de7b4213f06abca  ./verification/evidence/native-preflight-tests.txt
 843f2f8ce0ccb77271a4390e01f8819165d09d8f26ae80f52e1cd8e20f0450b2  ./verification/evidence/provider-pins.json
 4b9736f57bc9acbcd9117d7481bdda648defca5210ded5cddc3b43786f56267e  ./verification/evidence/python-tests.txt
 99c23bf9750262aa78d222c380b95546d3d90d759663b182f016675963d0e499  ./verification/evidence/receipt-and-history-result.json
@@ -76,6 +78,7 @@ fe7266d631c8a4aa67ab43fefea23d211be2d02622d058fbe3e44bab4bbd206f  ./verification
 9fe18061d249902b6b98ade92bc202e2cc1d8f5136a4132d8afcd9802b5e22b8  ./verification/finality.mjs
 07626102ddc0faca5158052f59388412f80b17bcd5439eb96d27e4022670a83b  ./verification/inspect-outcomes.mjs
 01803812c4f8d7109a81c6b264ab580bcd1f86e30b89a67bd3cfdd755a20f162  ./verification/ledger.py
+9db64e1a0bcb250d976769e8d72a7fd5b01223042f4e7c0c136612eb40ef4dc9  ./verification/native-preflight.mjs
 fd5f10d0722819ea0abd7f562fc6bbce36d0fa7bc688af810cc184660c32c13d  ./verification/native_receipt.py
 ab785484c3f8537e35aacd82e92f5493992c62034156353a0bf26051ffe43523  ./verification/receipt.py
 595a7987697d12026d116fd8842556be780cc4ea3dd259970561c8c4bd42d46b  ./verification/recheck-history.mjs
@@ -84,4 +87,5 @@ ab785484c3f8537e35aacd82e92f5493992c62034156353a0bf26051ffe43523  ./verification
 469b374e6d1435b9b2a7dfbb45e0f1a850498277d7c74892c09e78496e5b1a93  ./verification/reproduce.py
 bad177d83cd9beceb9084c087ff5edf8d2a831f2a5d24b8fddc9f57df4076630  ./verification/test/finality.test.mjs
 83c32a39c1ce637fe6b6c70b1184e71851dda628119ef109a0ce38810b6f309b  ./verification/test/history.test.mjs
+e7440e06f02ad06eadb1255b782b12755c9422c71764b76ac9d9f8a74742e11a  ./verification/test/native-preflight.test.mjs
 9d731114a82d2eb95d05a81933628ba98b58e532d0cb16ba20ff5d51fc5aef1f  ./verification/test/test_verify.py

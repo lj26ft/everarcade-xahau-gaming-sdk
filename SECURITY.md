@@ -21,3 +21,5 @@ Operator-account authorization is not a world.evr proof or trustless oracle. The
 Alpha.3 trust boundaries, tests and unresolved risks are documented in [docs/TRUST.md](docs/TRUST.md). The native C and WASM are unchanged.
 
 Alpha.5: real Testnet validator signature quorum and historical gaming transaction inclusion via authenticated parent-hash ancestry are verified under a pinned static demonstration policy; no direct archived historical votes, native world execution or production authorization. Trust policy must be independently managed, including validator revocation/rotation, network separation and freshness. Factory gate is opt-in and read-only. See verification/README.md.
+
+Alpha.6 adds a read-only input preflight. Caller-supplied pins are not an authentication mechanism; the operator must obtain them from approved independent authority. Snapshot verification does not extract archives, resolve symlinks, protect mutable paths or execute a command. A matching card is not an attestation of native replay or authorization to submit funds.

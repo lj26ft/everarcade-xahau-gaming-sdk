@@ -1,6 +1,6 @@
 {
   "name": "@everarcade/xahau-world-sdk",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "description": "Offline-first evidence adapter prototype for verifiable game worlds",
   "type": "module",
   "private": true,
