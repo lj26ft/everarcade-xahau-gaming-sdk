@@ -12,7 +12,9 @@
     ".": "./src/index.mjs",
     "./sandbox": "./src/sandbox.mjs",
     "./testnet-wire": "./src/testnet-wire.mjs",
-    "./trust": "./src/trust.mjs"
+    "./trust": "./src/trust.mjs",
+    "./world-evr": "./src/world-evr.mjs",
+    "./portable-evidence": "./interop/portable.mjs"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -22,7 +24,8 @@
     "benchmark": "node examples/benchmark.mjs",
     "test:verification": "node --test verification/test/*.test.mjs",
     "verify:finality": "node verification/recheck.mjs",
-    "verify:history": "node verification/recheck-history.mjs"
+    "verify:history": "node verification/recheck-history.mjs",
+    "demo:portable": "node examples/portable-game.mjs"
   },
   "files": [
     "src",
@@ -33,6 +36,7 @@
     "SECURITY.md",
     "hooks",
     "testnet",
-    "verification"
+    "verification",
+    "interop"
   ]
 }

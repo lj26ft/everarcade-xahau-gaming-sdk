@@ -91,3 +91,7 @@ The read-only verifier in [verification/](verification/) verifies raw validator 
 The historical 15-case gaming transcript is checked by walking 1,862 consecutive parent-hash commitments from that signed checkpoint to ledger 15036528 and verifying complete transaction+metadata trees for all 15 target ledgers (82 pairs). This proves historical inclusion and ancestry relative to the later pinned signed quorum, not direct capture of the original validator votes or a production validator lifecycle policy. Native approved host replay and end-to-end Factory action binding remain NOT_RUN. The new read-only Factory RNG admission gate requires an authorized independent native replay attestation, exact action/package/receipt and verifier policy pins, and finalized chain evidence for the exact bound transaction. No submission or integration into the live Factory.
 
 See [verification/README.md](verification/README.md) for commands, evidence, and trust limits.
+
+## Engine-neutral world.evr interoperability preview (development branch)
+
+See [portable evidence and game adapter](docs/WORLD-EVR-INTEROP.md) for an additive local-only integration path for existing engines. This draft format shares a portable artifact manifest with the research SDK; it is not native world.evr wire format or host conformance. Existing Hook and finality checks are unchanged.
