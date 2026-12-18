@@ -58,8 +58,11 @@ i64 hook(u32 ctx) {
     rec[0]=5; WRITE(rec,ekey); OK("CLAIM_PAID");
   }
   if(kind!=99){OK("OTHER");}
-  u8 b[101], ekey[32], old[64];
-  i64 len=GET(b,BLOB);
+  u8 raw[102], ekey[32], old[64];
+  i64 len=GET(raw,BLOB);
+  u8 *b=raw;
+  /* The serialized Blob may include a one-byte VL prefix, which is canonical for all supported sizes. */
+  if(len>0 && len<=102 && raw[0]==len-1){b=raw+1;--len;}
   if(len<33){NO("BLOB");}
   KEY(0,b+1,ekey,5);
   if(READ(old,ekey)!=MISSING){NO("EVENT_USED");}

@@ -2,7 +2,7 @@
 
 Network ID 21338 ONLY. Do not install this Hook on an existing wallet or mainnet.
 The source is original C, compiled with Ubuntu Clang 18.1.3 and stripped to its Hook export.
-The exact WASM was accepted by the Testnet node's hook_validate RPC (1584 worst-case instructions).
+The exact WASM was accepted by the Testnet node's hook_validate RPC (1608 worst-case instructions for the corrected WASM).
 This is not an audit, and it does not establish world.evr interoperability.
 
 ## ABI
@@ -39,7 +39,7 @@ npm ci --ignore-scripts
 node run.mjs --execute-testnet
 ```
 
-The runner generates fresh disposable accounts internally, asks the official faucet for test XAH, checks network ID, quotes fees and caps the total. It never requests mainnet funds and does not print private keys. Accounts are not reusable after process exit. If a transaction status is uncertain, look up its hash; do not blindly retry. Faucet quota applies. No paid services are used.
+The runner generates fresh disposable accounts internally, asks the official faucet for test XAH, checks network ID, quotes fees and caps the total. It never requests mainnet funds and does not print private keys. A local mode-0600 checkpoint under /tmp exists only for interrupted testnet resume and is removed after a successful run. Never share that private checkpoint. Only public-evidence.json may be published. If a transaction status is uncertain, look up its hash; do not blindly retry. Faucet quota applies. No paid services are used.
 
 The self-contained offline model remains separate from this ABI. Bridging validated Xahau outcomes into pinned world.evr receipts and independent ledger trust are future integration work, not implemented by merely changing the mode field.
 

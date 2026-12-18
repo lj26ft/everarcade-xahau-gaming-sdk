@@ -5,8 +5,27 @@
   "type": "module",
   "private": true,
   "license": "Apache-2.0",
-  "engines": {"node": ">=22"},
-  "exports": {".":"./src/index.mjs", "./sandbox":"./src/sandbox.mjs"},
-  "scripts": {"test":"node --test", "demo":"node examples/demo.mjs", "verify":"node examples/verify.mjs"},
-  "files": ["src","examples","docs","README.md","LICENSE","SECURITY.md"]
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./sandbox": "./src/sandbox.mjs",
+    "./testnet-wire": "./src/testnet-wire.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs",
+    "verify": "node examples/verify.mjs"
+  },
+  "files": [
+    "src",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "hooks",
+    "testnet"
+  ]
 }
