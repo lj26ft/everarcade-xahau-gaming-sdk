@@ -1,4 +1,4 @@
-# Alpha.4 verification — read-only, no runtime or Hook changes
+# Alpha.5 verification — read-only, no runtime or Hook changes
 
 ## Reproduce
 
@@ -8,6 +8,8 @@ Base SDK: Node 22+; 92 offline tests, no dependencies. Additional verifier: Node
 npm test
 npm run test:verification
 npm run verify:finality
+npm run verify:history
+PYTHONDONTWRITEBYTECODE=1 python verification/recheck-history.py
 PYTHONDONTWRITEBYTECODE=1 python verification/reproduce.py
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=verification python -m unittest discover -s verification/test -v
 node verification/inspect-outcomes.mjs
@@ -23,7 +25,7 @@ Evidence includes raw validation messages, raw signed manifests, policy, signed 
 
 ## Historical gaming ledger and receipt verification
 
-Five historical Testnet ledgers (15036547,15036572,15036583,15036608,15036614), 28 transaction+metadata pairs and their complete transaction roots reconstructed locally. Binary semantic decode verifies RNG 93/100, revision 2, XP+25, recipient balance +12,500 test drops, duplicate payout rejection. **The historical ledger hashes are still same-provider pins; the newer signed ledger is not an authenticated ancestry proof for these five.** This is not finality verification of the gaming history.
+Five historical Testnet ledgers (15036547,15036572,15036583,15036608,15036614), 28 transaction+metadata pairs and their complete transaction roots reconstructed locally. Binary semantic decode verifies RNG 93/100, revision 2, XP+25, recipient balance +12,500 test drops, duplicate payout rejection. Alpha.5 adds a continuous 1,862-header parent-hash ancestry proof from the four-validator signed checkpoint 15038390 to 15036528. The verifier authenticates each SHA-512Half predecessor and exact adjacent sequence, then reconstructs all 15 historical transaction trees (82 binary pairs) and checks the original target IDs and all expected transaction result codes. RPC validated flags and earlier provider-reported pins are not the source of trust. A separate Python implementation independently checks ancestry and SHAMap inclusion against the pinned quorum anchor; signature verification is performed by the JS verifier. No historical votes were captured, but the later signed descendant cryptographically commits to the history. No retrospective world binding. The static validator manifest-policy limits above remain.
 
 Public world.evr MMR: 9/9 root vectors, 24/24 original proofs up to 1024 receipts, concrete mutation refusal cases. Expected roots and proofs from public compiler commit dd367be3e1e34e3f0ac75a8313829107d7d2d42a, test-vectors/commitments/receipt-mmr-v1.json (Git blob 4b9d6782baeb445e051ef5752137a65ff1548d1a). The compact copy regenerates the reference generator's exact deterministic receipt data; verified against the original full file before compaction. Eight original negative vector descriptions have no concrete inputs; separately implemented negative cases. ASCII sorted JSON/integer codec only.
 
@@ -37,4 +39,4 @@ No changes to existing runtime, Factory service or tested Hook. No new on-chain 
 
 ## Tests
 
-92 original offline tests + 19 real-quorum and refusal tests (111 JS), 10 Python test groups. The 256 signature mutation exercise is within the original suite. No third-party audit.
+92 original offline tests + 19 real-quorum and refusal tests + 18 historical ancestry and mutation tests (129 JS), 10 Python test groups plus independent Python ancestor/inclusion reconstruction. The 256 signature mutation exercise is within the original suite. No third-party audit.

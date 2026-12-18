@@ -66,7 +66,14 @@ function trie(items,depth=0){
 }
 export function verifyFinalizedTransaction(policy,proof,expectedPolicyHash,ledger,expectedTxId){
  const finality=verifyFinality(policy,proof,expectedPolicyHash);
- const r=ledger?.result;check(r?.ledger?.ledger_data===proof.ledgerHeader&&r.ledger_hash===finality.ledgerHash&&r.ledger_index===finality.ledgerIndex,'ledger scope');
+ const result=verifyTransactionAgainstHeader(proof.ledgerHeader,ledger,expectedTxId);
+ return {status:'TRANSACTION_INCLUSION_AND_QUORUM_VERIFIED',finality,...result,worldBinding:'NOT_ESTABLISHED'};
+}
+// Inclusion only: the caller must authenticate the header before interpreting this result.
+function verifyTransactionAgainstHeader(header,ledger,expectedTxId){
+ check(hex(header,118),'header encoding');const b=Buffer.from(header,'hex');
+ const hash=sha('4C575200',b),index=b.readUInt32BE(0),root=b.subarray(44,76).toString('hex').toUpperCase();
+ const r=ledger?.result;check(r?.ledger?.ledger_data===header&&r.ledger_hash===hash&&r.ledger_index===index&&r.ledger.closed===true,'ledger scope');
  check(hex(expectedTxId,32),'target hash');const txs=r.ledger.transactions;
  check(Array.isArray(txs)&&txs.length>0&&txs.length<=10000,'transaction count');
  const items=[],seen=new Set();let target;
@@ -76,6 +83,36 @@ export function verifyFinalizedTransaction(policy,proof,expectedPolicyHash,ledge
   check(!seen.has(id),'duplicate transaction');seen.add(id);items.push({key,hash:half('534E4400',vl(tx),vl(meta),key)});
   if(id===expectedTxId)target=x;
  }
- check(trie(items).toString('hex').toUpperCase()===finality.transactionRoot,'transaction root mismatch');
- check(target,'target absent');return {status:'TRANSACTION_INCLUSION_AND_QUORUM_VERIFIED',finality,transactionId:expectedTxId,transaction:decode(target.tx_blob),metadata:decode(target.meta),worldBinding:'NOT_ESTABLISHED'};
+ check(trie(items).toString('hex').toUpperCase()===root,'transaction root mismatch');
+ check(target,'target absent');return {transactionId:expectedTxId,transaction:decode(target.tx_blob),metadata:decode(target.meta)};
+}
+
+// A signed descendant commits to the exact parent header recursively. A provider
+// cannot substitute history without breaking SHA-512Half or the quorum anchor.
+// This proves ancestry under the pinned later quorum, not contemporaneous votes.
+export function verifyHistoricalTransactions(policy,proof,expectedPolicyHash,ancestry,cases){
+ const anchor=verifyFinality(policy,proof,expectedPolicyHash);
+ check(ancestry?.anchorIndex===anchor.ledgerIndex&&Number.isSafeInteger(ancestry.oldestIndex)&&ancestry.oldestIndex>0,'ancestry scope');
+ const headers=ancestry.headers;
+ check(Array.isArray(headers)&&headers.length>=1&&headers.length<=100000&&headers.length===anchor.ledgerIndex-ancestry.oldestIndex,'ancestry length');
+ check(Array.isArray(cases)&&cases.length>0&&cases.length<=1000,'case count');
+ let previous=Buffer.from(proof.ledgerHeader,'hex'),index=anchor.ledgerIndex;
+ const wanted=new Map(),found=new Map(),unique=new Set();
+ for(const c of cases){
+  check(Number.isSafeInteger(c.index)&&c.index>=ancestry.oldestIndex&&c.index<anchor.ledgerIndex&&hex(c.transactionId,32)&&!unique.has(c.transactionId),'case scope or duplicate');
+  unique.add(c.transactionId);if(!wanted.has(c.index))wanted.set(c.index,[]);wanted.get(c.index).push(c);
+ }
+ for(const raw of headers){
+  check(hex(raw,118),'historical header encoding');const b=Buffer.from(raw,'hex');
+  check(b.readUInt32BE(0)===--index,'noncontiguous ledger index');
+  const hash=sha('4C575200',b);
+  check(hash===previous.subarray(12,44).toString('hex').toUpperCase(),'parent hash mismatch');
+  if(wanted.has(index))for(const c of wanted.get(index)){
+   const result=verifyTransactionAgainstHeader(raw,c.ledger,c.transactionId);
+   found.set(c.transactionId,{ledgerIndex:index,ledgerHash:hash,...result});
+  }
+  previous=b;
+ }
+ check(index===ancestry.oldestIndex&&found.size===cases.length,'incomplete ancestry or cases');
+ return {status:'HISTORICAL_TRANSACTION_INCLUSION_AND_QUORUM_ANCESTRY_VERIFIED',anchor,headerLinks:headers.length,transactions:cases.map(c=>found.get(c.transactionId)),historicalVoteStatus:'NOT_CAPTURED',worldBinding:'NOT_ESTABLISHED'};
 }

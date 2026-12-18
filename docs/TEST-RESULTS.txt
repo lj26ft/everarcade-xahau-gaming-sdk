@@ -103,3 +103,11 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 859.496408
+
+Alpha.5 historical consensus ancestry:
+- Signed checkpoint 15038390, 4/4 pinned Testnet validators.
+- 1,862 consecutive authenticated predecessor headers to 15036528.
+- 15/15 target outcomes (9 tesSUCCESS, 6 tecHOOK_REJECTED), 82 raw binary pairs.
+- JavaScript 92 original + 37 verification tests = 129/129 PASS; Python 10/10 groups PASS.
+- Independent Python chain and SHAMap reconstruction matches JavaScript 15/15.
+- Historical votes themselves not captured; quorum ancestor proof only. No governed host replay, world binding, deployment or new transaction.

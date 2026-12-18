@@ -1,5 +1,5 @@
 # EverArcade × Xahau Gaming SDK
-**v0.1.0-alpha.4 development candidate · native Testnet Hook + offline SDK**
+**v0.1.0-alpha.5 development candidate · native Testnet Hook + offline SDK**
 
 An original, dependency-free JavaScript evidence adapter for game developers who want to connect Xahau's native randomness, URIToken ownership, versioned character attributes and reward settlement to replayable worlds.
 
@@ -81,13 +81,13 @@ The chain test harness demonstrates the actual operator-authorized Hook separate
 
 ## Native Testnet result
 
-**15/15 expected transaction outcomes matched** on network 21338. The exact tested Hook is in hooks/game.wasm. Actual RNG: 93/100; real URIToken minted, metadata revision 2, XP revision 1 with 25 XP, payout 12,500 test drops, replayed claim refused. The final validated namespace confirms those records and consumed claim. See testnet/evidence/complete-testnet-run.json and testnet/evidence/final-namespace.json. The transcript consistency verifier passes. No mainnet use, actual world.evr host conformance, or independent validator proof is claimed. No formal public release tag yet.
+**15/15 expected transaction outcomes matched** on network 21338. The exact tested Hook is in hooks/game.wasm. Actual RNG: 93/100; real URIToken minted, metadata revision 2, XP revision 1 with 25 XP, payout 12,500 test drops, replayed claim refused. The final validated namespace confirms those records and consumed claim. See testnet/evidence/complete-testnet-run.json and testnet/evidence/final-namespace.json. The transcript consistency verifier passes. No mainnet use or actual world.evr host conformance is claimed. See the independent consensus-ancestry evidence below. No formal public release tag yet.
 
 
-## Alpha.4: independently verified Testnet validation quorum
+## Alpha.5: independently verified Testnet consensus ancestry
 
 The read-only verifier in [verification/](verification/) verifies raw validator signatures and master/signing-key manifests, reconstructs the signed ledger header and complete transaction+metadata SHAMap, and refuses unsupported or untrusted proofs. An actual Testnet ledger, 15038390, has four matching full validation votes from the four documented Testnet validators; the independent local checker verifies every signature and transaction root. This is proof relative to the pinned static Testnet trust policy, not a mainnet production trust policy.
 
-The earlier gaming transactions have separate historical binary inclusion evidence but are **not** linked to this later signed ledger by an authenticated ancestry proof. Native approved host replay and end-to-end Factory action binding remain NOT_RUN. The new read-only Factory RNG admission gate requires an authorized independent native replay attestation, exact action/package/receipt and verifier policy pins, and finalized chain evidence for the exact bound transaction. No submission or integration into the live Factory.
+The historical 15-case gaming transcript is checked by walking 1,862 consecutive parent-hash commitments from that signed checkpoint to ledger 15036528 and verifying complete transaction+metadata trees for all 15 target ledgers (82 pairs). This proves historical inclusion and ancestry relative to the later pinned signed quorum, not direct capture of the original validator votes or a production validator lifecycle policy. Native approved host replay and end-to-end Factory action binding remain NOT_RUN. The new read-only Factory RNG admission gate requires an authorized independent native replay attestation, exact action/package/receipt and verifier policy pins, and finalized chain evidence for the exact bound transaction. No submission or integration into the live Factory.
 
 See [verification/README.md](verification/README.md) for commands, evidence, and trust limits.

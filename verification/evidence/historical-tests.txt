@@ -1,0 +1,50 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @everarcade/xahau-world-sdk@0.1.0-alpha.5 test:verification
+> node --test verification/test/*.test.mjs
+
+✔ real distinct 4/4 signed validations and manifest signatures plus transaction tree (97.610032ms)
+✔ refuse wrong policy (0.529931ms)
+✔ refuse insufficient votes (23.862687ms)
+✔ refuse duplicate vote (17.000778ms)
+✔ refuse altered vote (15.691167ms)
+✔ refuse wrong manifest (4.149016ms)
+✔ refuse missing manifest (0.449775ms)
+✔ refuse corrupted manifest (0.514124ms)
+✔ refuse tampered header (14.930066ms)
+✔ refuse wrong ledger (25.035868ms)
+✔ refuse tampered metadata (24.976915ms)
+✔ refuse tampered transaction (22.186348ms)
+✔ refuse omitted transaction (21.328363ms)
+✔ refuse duplicate transaction (23.779267ms)
+✔ refuse absent tx (29.609029ms)
+✔ even re-pinned revoked or wrong manifest sequence rejected (1.068915ms)
+✔ even re-pinned stale signing interval rejected (15.945612ms)
+✔ Factory refuses missing native approval, no quorum-only bypass (0.502298ms)
+✔ Factory refuses untrusted policy (0.10569ms)
+✔ historical real quorum ancestry and all fifteen original transactions (159.372647ms)
+✔ reject anchor mismatch (30.5695ms)
+✔ reject truncated ancestry (44.37878ms)
+✔ reject omitted middle header (45.394919ms)
+✔ reject reordered headers (36.130099ms)
+✔ reject mutated oldest header (49.429969ms)
+✔ reject mutated middle header (34.395494ms)
+✔ reject substituted same index header (24.146563ms)
+✔ reject untrusted anchor (23.691593ms)
+✔ reject historical wrong ledger hash (45.202616ms)
+✔ reject historical altered metadata (36.731844ms)
+✔ reject historical altered transaction (36.179434ms)
+✔ reject historical omitted transaction (49.621492ms)
+✔ reject target absent (34.617154ms)
+✔ reject duplicate case (23.430002ms)
+✔ reject case outside ancestry (30.292406ms)
+✔ reject fake provider validation with corrupt header (38.990775ms)
+✔ untrusted policy rejected even with intact ancestry (1.430729ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 893.043335
